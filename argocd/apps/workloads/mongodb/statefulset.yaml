@@ -148,7 +148,7 @@ spec:
               mountPath: /scripts
               readOnly: true
         - name: metrics
-          image: docker.io/percona/mongodb_exporter:0.54.0
+          image: docker.io/percona/mongodb_exporter:0.55.0
           imagePullPolicy: IfNotPresent
           securityContext:
             runAsUser: 65535
