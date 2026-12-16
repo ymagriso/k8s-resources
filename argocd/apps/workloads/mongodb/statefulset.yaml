@@ -56,7 +56,7 @@ spec:
           command:
             - bash
             - -ec
-            - cp /secret/mongodb-replica-set-key /keyfile/key && chmod 0400 /keyfile/key
+            - rm -f /keyfile/key && cp /secret/mongodb-replica-set-key /keyfile/key && chmod 0400 /keyfile/key
           resources:
             requests:
               cpu: 50m
@@ -205,7 +205,9 @@ spec:
         - name: tmp
           emptyDir: {}
         - name: keyfile
-          emptyDir: {}
+          emptyDir:
+            medium: Memory
+            sizeLimit: 1Mi
         - name: secret
           secret:
             secretName: mongodb
